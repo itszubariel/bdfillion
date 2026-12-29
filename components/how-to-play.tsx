@@ -40,6 +40,9 @@ export function HowToPlay({
               </li>
             ))}
           </ul>
+          <p className="mt-5 text-lg/5 text-mist">
+            Fan-made, not affiliated with Bot Designer for Discord or Krillion.
+          </p>
           <form method="dialog" className="mt-6">
             <Button type="submit" look="main">
               Got it
