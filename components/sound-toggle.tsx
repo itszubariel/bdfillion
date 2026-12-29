@@ -9,7 +9,7 @@ export function SoundToggle({ corner }: { corner: "top" | "bottom" }) {
       aria-pressed={!muted}
       aria-label="Sound"
       onClick={() => setMuted(!muted)}
-      className={`fixed z-20 grid cursor-pointer place-items-center bg-panel text-foam hover:bg-[#322d3f] focus-visible:outline-3 focus-visible:outline-foam ${corner === "top" ? "top-14 left-1/2 size-9 -translate-x-1/2 sm:top-5 sm:left-3 sm:size-12 sm:translate-x-0" : "bottom-3 left-3 size-12"}`}
+      className={`fixed z-20 grid cursor-pointer place-items-center bg-panel text-foam hover:bg-[#322d3f] focus-visible:outline-3 focus-visible:outline-foam ${corner === "top" ? "top-14 right-1/2 mr-1 size-9 sm:top-17 lg:top-5 lg:right-auto lg:left-3 lg:mr-0 lg:size-12" : "bottom-3 left-3 size-12"}`}
     >
       <svg
         viewBox="0 0 12 12"
