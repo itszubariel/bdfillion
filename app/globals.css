@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-jersey), system-ui, sans-serif;
+}
+
+@theme {
+  --color-ink: #130f1c;
+  --color-panel: #1e1b25;
+  --color-panel-edge: #7c5cff;
+  --color-field: #121017;
+  --color-foam: #f5f1ff;
+  --color-mist: #b9b1cc;
+  --color-accent: #d0bcff;
+  --color-accent-deep: #9470e0;
+  --color-coral: #ff6b7d;
+  --color-tier-0: #c3bfcc;
+  --color-tier-1: #7d9bff;
+  --color-tier-2: #57f287;
+  --color-tier-3: #ff7ad1;
+  --color-tier-4: #ffd75e;
+
+  --text-logo: clamp(5.2rem, 25.5vw, 12rem);
+  --text-logo--line-height: 0.75;
+  --text-prompt: clamp(1.9rem, 7vw, 2.8rem);
+  --text-prompt--line-height: 1;
+  --text-big: clamp(3rem, 13.5vw, 6.5rem);
+  --text-big--line-height: 0.85;
+
+  --animate-card-in: card-in 0.7s cubic-bezier(0.2, 1.5, 0.4, 1) backwards;
+  --animate-card-gone: card-gone 0.6s ease-in forwards;
+  --animate-hud-in: hud-in 0.6s cubic-bezier(0.34, 1.56, 0.64, 1) backwards;
+  --animate-bar-in: bar-in 0.4s cubic-bezier(0.2, 1.4, 0.4, 1) backwards;
+  --animate-pop: pop 0.5s cubic-bezier(0.2, 1.7, 0.4, 1) backwards;
+  --animate-rise: rise 0.45s ease-out backwards;
+  --animate-fade: fade 0.4s ease-out backwards;
+  --animate-up-gone: up-gone 0.4s ease-in forwards;
+  --animate-down-gone: down-gone 0.4s ease-in forwards;
+  --animate-gone: gone 0.25s ease-in forwards;
+  --animate-letter: letter 3.2s ease-in-out infinite;
+  --animate-bob: bob 1.9s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-pulse-dot: pulse-dot 1.4s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+  --animate-shake-even: shake-even 0.3s;
+  --animate-shake-odd: shake-odd 0.3s;
+
+  @keyframes card-in { from { transform: translateY(5rem) scale(0.9); opacity: 0; } }
+  @keyframes card-gone { 25% { transform: translateY(-0.6rem) rotate(-1deg); opacity: 1; } to { transform: translateY(9rem) rotate(5deg) scale(0.85); opacity: 0; } }
+  @keyframes hud-in { from { transform: translateY(-6rem); opacity: 0; } }
+  @keyframes bar-in { from { transform: translateY(7rem); opacity: 0; } }
+  @keyframes pop { from { transform: scale(0.3); opacity: 0; } }
+  @keyframes rise { from { transform: translateY(1.5rem); opacity: 0; } }
+  @keyframes fade { from { opacity: 0; } }
+  @keyframes up-gone { to { transform: translateY(-14rem); opacity: 0; } }
+  @keyframes down-gone { to { transform: translateY(10rem); opacity: 0; } }
+  @keyframes gone { to { transform: translateY(-2rem); opacity: 0; } }
+  @keyframes letter { 50% { transform: translateY(-0.09em); } }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  @keyframes pulse-dot { 50% { transform: scale(1.3); } }
+  @keyframes shake-even { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+  @keyframes shake-odd { 20%, 60% { transform: translateX(-8px); } 40%, 80% { transform: translateX(8px); } }
+}
+
+@utility notch {
+  --n: 6px;
+  clip-path: polygon(
+    0 calc(var(--n) * 2), var(--n) calc(var(--n) * 2), var(--n) var(--n), calc(var(--n) * 2) var(--n), calc(var(--n) * 2) 0,
+    calc(100% - var(--n) * 2) 0, calc(100% - var(--n) * 2) var(--n), calc(100% - var(--n)) var(--n), calc(100% - var(--n)) calc(var(--n) * 2), 100% calc(var(--n) * 2),
+    100% calc(100% - var(--n) * 2), calc(100% - var(--n)) calc(100% - var(--n) * 2), calc(100% - var(--n)) calc(100% - var(--n)), calc(100% - var(--n) * 2) calc(100% - var(--n)), calc(100% - var(--n) * 2) 100%,
+    calc(var(--n) * 2) 100%, calc(var(--n) * 2) calc(100% - var(--n)), var(--n) calc(100% - var(--n)), var(--n) calc(100% - var(--n) * 2), 0 calc(100% - var(--n) * 2)
+  );
+}
+
+@utility logo-shadow {
+  text-shadow: 0 4px 0 #7c4ddb, 0 8px 0 #41208a, 0 12px 0 #130f1c;
+}
+
+@utility on-scene {
+  text-shadow: 0 2px 0 #130f1c;
+}
+
+body {
+  background: #17151d;
+  font-synthesis: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0s !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
