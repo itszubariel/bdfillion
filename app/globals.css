@@ -1,5 +1,7 @@
 @import "tailwindcss";
 
+@custom-variant short (@media (max-height: 30rem));
+
 @theme inline {
   --font-sans: var(--font-jersey), system-ui, sans-serif;
 }
@@ -20,7 +22,7 @@
   --color-tier-3: #ff7ad1;
   --color-tier-4: #ffd75e;
 
-  --text-logo: clamp(5.2rem, 25.5vw, 12rem);
+  --text-logo: min(clamp(5.2rem, 25.5vw, 12rem), 28dvh);
   --text-logo--line-height: 0.75;
   --text-prompt: clamp(1.9rem, 7vw, 2.8rem);
   --text-prompt--line-height: 1;
