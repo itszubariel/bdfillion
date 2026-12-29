@@ -518,9 +518,10 @@ export class FallScene {
           : this.mode === "rest" && this.depth < 250
             ? 0.04
             : 0.44;
+    const visible = Math.min(this.height, innerHeight);
     const target =
       this.mode === "home" || this.mode === "hop"
-        ? -this.height * 0.6
+        ? -visible * (visible < 600 ? 0.52 : 0.6)
         : worldY(this.depth) - this.height * anchor;
     const rate = this.still ? 1000 : dive ? (dive.tag ? 5 : 9) : 3.2;
     this.camera =
