@@ -51,6 +51,7 @@ export const count = (value: number) =>
   Math.round(value).toLocaleString("en-US");
 
 export const SITE = "https://bdfillion.bdtools.xyz";
+export const REPO = "https://github.com/itszubariel/bdfillion";
 
 export function shareText(day: number, picks: Pick[]) {
   const squares = picks

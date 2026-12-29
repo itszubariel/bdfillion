@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { REPO } from "@/lib/game";
 import { sounds } from "@/lib/sound";
 import type { DailyStatus, HomeInfo, Mode } from "@/lib/types";
 import { Button } from "./button";
@@ -9,6 +10,9 @@ const labels: Record<DailyStatus, string> = {
   started: "Keep going",
   done: "See results",
 };
+
+const link =
+  "underline hover:text-accent focus-visible:outline-3 focus-visible:outline-foam";
 
 interface HomeProps {
   info: HomeInfo;
@@ -80,11 +84,12 @@ export function Home({
         </p>
         <p className="mt-auto px-14 pt-4 text-lg/5 text-balance on-scene sm:px-0">
           Part of{" "}
-          <a
-            href="https://bdtools.xyz"
-            className="underline hover:text-accent focus-visible:outline-3 focus-visible:outline-foam"
-          >
+          <a href="https://bdtools.xyz" className={link}>
             BDTools
+          </a>
+          , with the code on{" "}
+          <a href={REPO} className={link}>
+            GitHub
           </a>
           . Fan-made, not affiliated with Bot Designer for Discord or Krillion.
         </p>
