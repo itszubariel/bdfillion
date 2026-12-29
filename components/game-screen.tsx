@@ -14,6 +14,7 @@ import type { GameView, HomeInfo, Mode, Pick } from "@/lib/types";
 import { Home } from "./home";
 import { Hud } from "./hud";
 import { Question } from "./question";
+import { Quit } from "./quit";
 import { Result } from "./result";
 import { Reveal } from "./reveal";
 import { SoundToggle } from "./sound-toggle";
@@ -21,7 +22,7 @@ import { Stage, type StageHandle } from "./stage";
 import { tierHex, tierList } from "./tier-style";
 import { World } from "./world";
 
-type Screen = "home" | "question" | "sinking" | "reveal" | "result";
+type Screen = "home" | "question" | "sinking" | "reveal" | "rising" | "result";
 
 type Asked = Omit<NonNullable<GameView["question"]>, "remaining"> & {
   number: number;
@@ -52,6 +53,7 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
   const [passed, setPassed] = useState(0);
   const [error, setError] = useState("");
   const loading = useRef(false);
+  const run = useRef(0);
   const stage = useRef<StageHandle>(null);
   const depth = useRef<HTMLSpanElement>(null);
   const card = useRef<HTMLDivElement>(null);
@@ -69,7 +71,17 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
     scrollTo(0, 0);
   };
 
+  const updateInfo = ({ mode, standing, picks }: GameView) => {
+    if (mode === "daily")
+      setInfo((old) => ({
+        ...old,
+        ...standing,
+        status: picks.length >= ROUND ? "done" : "started",
+      }));
+  };
+
   const remember = (next: GameView) => {
+    updateInfo(next);
     setView(next);
     if (next.question) {
       const { remaining, ...card } = next.question;
@@ -79,12 +91,6 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
         endsAt: Date.now() + remaining,
       });
     }
-    if (next.mode === "daily")
-      setInfo((old) => ({
-        ...old,
-        ...next.standing,
-        status: next.picks.length >= ROUND ? "done" : "started",
-      }));
   };
 
   const load = async (
@@ -116,9 +122,14 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
 
   const answer = async (text: string | null) => {
     if (!view) return null;
+    const current = run.current;
     const result = await sendAnswer(view.id, asked.number, text);
     if ("message" in result) return result.message;
     const next = result.view;
+    if (run.current !== current) {
+      updateInfo(next);
+      return null;
+    }
     const pick = next.picks.at(-1);
     const startY = card.current
       ? card.current.getBoundingClientRect().bottom
@@ -134,7 +145,9 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
     if (name === null || tier === null) {
       sounds.miss();
       stage.current?.sulk();
-      void wait(450).then(() => go("reveal"));
+      void wait(450).then(() => {
+        if (run.current === current) go("reveal");
+      });
       return null;
     }
     sounds.drop();
@@ -154,6 +167,7 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
         },
       })
       .then(() => {
+        if (run.current !== current) return;
         sounds.land(tier);
         go("reveal");
       });
@@ -180,7 +194,9 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
   const surface = async () => {
     if (loading.current) return;
     loading.current = true;
-    setLeaving(true);
+    run.current++;
+    if (screen === "result") setLeaving(true);
+    else go("rising");
     sounds.press();
     stage.current?.swim();
     await stage.current?.dive({ to: 0 });
@@ -225,6 +241,13 @@ export function GameScreen({ initialInfo, day, size }: GameScreenProps) {
       ) : (
         <>
           {screen !== "result" && <Hud depthRef={depth} picks={shown} />}
+          {(screen === "question" || sinking || screen === "reveal") && (
+            <Quit
+              mode={view.mode}
+              timed={screen === "question"}
+              onQuit={surface}
+            />
+          )}
           <main
             className={`mx-auto w-[min(100%-1.5rem,38rem)] ${screen === "result" ? "py-6 sm:py-12" : "pt-[max(6.5rem,16dvh)] pb-44"}`}
           >
