@@ -1,5 +1,5 @@
-import Link from 'next/link'
-import { Panel } from '@/components/panel'
+import Link from "next/link";
+import { Panel } from "@/components/panel";
 
 export default function NotFound() {
   return (
@@ -7,8 +7,13 @@ export default function NotFound() {
       <Panel>
         <h1 className="text-big text-coral">nil</h1>
         <p className="mt-4 text-2xl/7">There’s no page at this address.</p>
-        <Link href="/" className="mt-5 inline-block text-2xl text-accent underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-foam">Back to BDFillion</Link>
+        <Link
+          href="/"
+          className="mt-5 inline-block text-2xl text-accent underline underline-offset-4 focus-visible:outline-3 focus-visible:outline-foam"
+        >
+          Back to BDFillion
+        </Link>
       </Panel>
     </main>
-  )
+  );
 }

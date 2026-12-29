@@ -1,4 +1,4 @@
-const words = (text: string) => text.trim().split(/\s+/)
+const words = (text: string) => text.trim().split(/\s+/);
 
 export const iconic = words(`
 nomention title description color footer image thumbnail message username authorID mentioned
@@ -6,7 +6,7 @@ if else elseif endif random ban kick var setVar getVar setUserVar getUserVar add
 sendMessage ping userAvatar authorAvatar serverName channelID guildID reply onlyIf cooldown
 deletecommand clear giveRole takeRole mute sum author ephemeral addReactions randomText
 userID channelSendMessage membersCount serverIcon onlyPerms timeout dm
-`)
+`);
 
 export const known = words(`
 setServerVar getServerVar footerIcon authorIcon addTimestamp unban unmute untimeout sub multi
@@ -36,4 +36,4 @@ onlyForServers hasAnyRole hasAllRoles highestRole lowestRole rolePosition channe
 channelType boostCount boostLevel cropText trimContent trimSpace afkChannelID categoryID
 categoryCount authorOfMessage getMessage getEmbedData interactionData customID
 channelIDFromName findUser findRole findChannel discriminator dmChannelID isSlash bulkBan
-`)
+`);
